@@ -164,7 +164,13 @@ type LayoutOptions = {
    */
   geometry?: Geometry;
   /**
-   * Origin used for computing positions with dancer geometry.
+   * Rotate the formation clockwise around origin, in degrees. Positions
+   * rotate in grid units before spacing is applied. Labels stay upright.
+   * Default: 0.
+   */
+  rotate?: number;
+  /**
+   * Origin used for geometry and rotation.
    * Default: { x: 0, y: 0 }.
    */
   origin?: { x: number; y: number };
@@ -281,6 +287,7 @@ export function resolveOptions(options: Readonly<Options>): OptionsResolved {
       (Array.isArray(r.layout.gap) ? r.layout.gap[1] : r.layout.gap),
   );
   r.layout.geometry ??= Geometry.None;
+  r.layout.rotate ??= 0;
   r.layout.origin ??= { x: 0, y: 0 };
   r.layout.centered ??= false;
 

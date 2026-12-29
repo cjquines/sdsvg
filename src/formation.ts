@@ -32,12 +32,12 @@ export class Formation {
     };
     this.options = resolveOptions(opts);
     const {
-      layout: { geometry, origin },
+      layout: { geometry, origin, rotate },
     } = this.options;
 
     const dancers = typeof input === "string" ? parse(input) : input;
     this.dancers = dancers.flatMap((dancer) =>
-      geometrize(resolveDancer(dancer), geometry, origin),
+      geometrize(resolveDancer(dancer), geometry, origin, rotate),
     );
   }
 

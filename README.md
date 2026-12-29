@@ -9,6 +9,9 @@ import { formationToSvg, Formation } from "sdsvg";
 
 formationToSvg("1> 2> . . / . . 6< 5<");
 
+// Turn a row into a column, keeping the labels upright.
+formationToSvg("1> 2>", { layout: { rotate: 90 } });
+
 const formation = new Formation("e.e/nsns/w.w", {
   body: { fillOpacity: 0.2 },
   nose: { size: `*2` },

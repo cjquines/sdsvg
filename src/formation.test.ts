@@ -10,6 +10,30 @@ function toPng(...args: Parameters<typeof formationToSvg>) {
   return svgToPng(new Formation(...args).toString());
 }
 
+test("layout.rotate turns a row clockwise while keeping labels upright", () => {
+  const formation = new Formation("1> 2>", { layout: { rotate: 90 } });
+  expect(formation.dancers).toMatchObject([
+    { x: expect.closeTo(0), y: -0.5, rotate: 90, label: "1" },
+    { x: expect.closeTo(0), y: 0.5, rotate: 90, label: "2" },
+  ]);
+  const svg = formation.toString();
+  expect(svg.match(/transform="rotate\(90 /g)).toHaveLength(2);
+  expect(svg).toContain("</g><text");
+});
+
+test("layout rotation composes with symmetry and individual rotations", () => {
+  const dancers = [{ x: 3, y: 1, rotate: 30 }];
+  expect(new Formation(dancers).dancers[0].rotate).toBe(30);
+
+  const formation = new Formation(dancers, {
+    layout: { geometry: "square", origin: { x: 2, y: 1 }, rotate: 90 },
+  });
+  expect(formation.dancers).toMatchObject([
+    { x: expect.closeTo(2), y: expect.closeTo(2), rotate: 120 },
+    { x: expect.closeTo(2), y: expect.closeTo(0), rotate: 300 },
+  ]);
+});
+
 test("toElement", () => {
   const formation = new Formation("1> 2>");
   const svg = formation.toString();

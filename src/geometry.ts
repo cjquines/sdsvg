@@ -70,14 +70,16 @@ export function geometrize(
   dancer: Dancer,
   geometry: Geometry,
   origin: { x: number; y: number },
+  rotate = 0,
 ): Dancer[] {
   const p = Point.from(dancer);
   const o = Point.from(origin);
 
   const angles = p.geometrizeAngles(geometry, o);
+  const rotation = (rotate * Math.PI) / 180;
 
-  return angles.map((angle, i) => ({
-    ...p.rotateAround(angle, o).with(dancer),
-    rotate: (angles[i] * 180) / Math.PI,
+  return angles.map((angle) => ({
+    ...p.rotateAround(angle + rotation, o).with(dancer),
+    rotate: (dancer.rotate ?? 0) + rotate + (angle * 180) / Math.PI,
   }));
 }
